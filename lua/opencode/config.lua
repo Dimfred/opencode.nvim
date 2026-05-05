@@ -141,7 +141,9 @@ M.defaults = {
       border = 'rounded',
       gap = 1,
       zindex = 40,
-      winblend = 0,
+      opts = {
+        winblend = 0,
+      },
     },
     picker_width = 100,
     display_model = true,

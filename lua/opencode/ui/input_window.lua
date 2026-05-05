@@ -90,8 +90,7 @@ end
 function M.create_window(windows)
   if config.ui.position == 'float' then
     local _, input_config = float_layout.window_configs(windows, true)
-    windows.input_win = vim.api.nvim_open_win(windows.input_buf, true, input_config)
-    float_layout.apply_win_options(windows.input_win)
+    windows.input_win = float_layout.open_win(windows.input_buf, true, input_config)
     return
   end
 
@@ -614,8 +613,7 @@ function M._show()
   if config.ui.position == 'float' then
     local output_config, input_config = float_layout.window_configs(windows, true)
     pcall(vim.api.nvim_win_set_config, output_win, output_config)
-    windows.input_win = vim.api.nvim_open_win(windows.input_buf, true, input_config)
-    float_layout.apply_win_options(windows.input_win)
+    windows.input_win = float_layout.open_win(windows.input_buf, true, input_config)
     M.setup(windows)
     M._hidden = false
     M.focus_input()

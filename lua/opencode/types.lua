@@ -196,7 +196,7 @@
 ---@field border string|string[]|nil # Float border passed to nvim_open_win
 ---@field gap integer # Rows between output and input floats
 ---@field zindex integer # Output float zindex; input uses zindex + 1
----@field winblend integer # Window transparency for float windows
+---@field opts table<string, any> # Window-local options applied to float windows
 
 ---@class OpencodeUIConfig
 ---@field enable_treesitter_markdown boolean

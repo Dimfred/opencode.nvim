@@ -79,7 +79,6 @@ end
 ---@param windows OpencodeWindowState|nil
 ---@param show_input boolean
 ---@return vim.api.keyset.win_config output_config
----@return vim.api.keyset.win_config|nil input_config
 function M.window_configs(windows, show_input)
   local float = config.ui.float or {}
   local base = base_config(windows)
@@ -110,12 +109,17 @@ function M.window_configs(windows, show_input)
   return output_config, input_config
 end
 
----@param win integer
-function M.apply_win_options(win)
+---@param buf integer
+---@param enter boolean
+---@param win_config vim.api.keyset.win_config
+---@return integer
+function M.open_win(buf, enter, win_config)
+  local win = vim.api.nvim_open_win(buf, enter, win_config)
   local float = config.ui.float or {}
-  if float.winblend and float.winblend > 0 then
-    vim.api.nvim_set_option_value('winblend', float.winblend, { win = win })
+  for opt, value in pairs(float.opts or {}) do
+    pcall(vim.api.nvim_set_option_value, opt, value, { win = win, scope = 'local' })
   end
+  return win
 end
 
 ---@param windows OpencodeWindowState|nil

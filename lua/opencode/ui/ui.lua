@@ -318,17 +318,10 @@ end
 ---@param input_buf integer
 ---@param output_buf integer
 ---@return { input_win: integer, output_win: integer }
-local function create_float_windows(input_buf, output_buf)
-  local windows = {
-    input_buf = input_buf,
-    output_buf = output_buf,
-  }
-  local output_config, input_config = float_layout.window_configs(windows, true)
-  local output_win = vim.api.nvim_open_win(output_buf, true, output_config)
-  local input_win = vim.api.nvim_open_win(input_buf, true, input_config)
-
-  float_layout.apply_win_options(output_win)
-  float_layout.apply_win_options(input_win)
+local function open_float(input_buf, output_buf)
+  local output_config, input_config = float_layout.window_configs({ input_buf = input_buf, output_buf = output_buf }, true)
+  local output_win = float_layout.open_win(output_buf, true, output_config)
+  local input_win = float_layout.open_win(input_buf, true, input_config)
 
   return { input_win = input_win, output_win = output_win }
 end
@@ -343,7 +336,7 @@ function M.create_split_windows(input_buf, output_buf)
   local ui_conf = config.ui
 
   if ui_conf.position == 'float' then
-    return create_float_windows(input_buf, output_buf)
+    return open_float(input_buf, output_buf)
   end
 
   local main_win
