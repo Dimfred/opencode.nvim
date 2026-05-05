@@ -150,6 +150,10 @@ function M.setup(windows)
   windows.footer_win = vim.api.nvim_open_win(windows.footer_buf, false, M._build_footer_win_config(windows.output_win))
   vim.api.nvim_set_option_value('winhl', 'Normal:OpencodeHint', { win = windows.footer_win })
 
+  if type(config.ui.on_buffer_setup) == 'function' then
+    pcall(config.ui.on_buffer_setup, windows.footer_buf, windows.footer_win, 'footer')
+  end
+
   -- for model changes
   state.store.subscribe('current_model', on_change)
   state.store.subscribe('current_mode', on_change)
